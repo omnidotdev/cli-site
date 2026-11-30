@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Terminal } from "lucide-react";
 
 import { ThemeToggle } from "@/components/core";
 import { Button } from "@/components/ui/button";
@@ -12,7 +11,8 @@ const Header = () => (
   <header className="sticky top-0 z-50 border-border/50 border-b bg-background/80 backdrop-blur-md">
     <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
       <Link to="/" className="flex items-center gap-2 font-semibold">
-        <Terminal className="size-5 text-primary" />
+        {/* Synced catalog logo (`bun brand:sync`) */}
+        <img src="/brand/mark.svg" alt="" aria-hidden className="size-6" />
         <span>{app.name}</span>
       </Link>
 
