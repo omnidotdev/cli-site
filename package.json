@@ -13,6 +13,7 @@
     "format": "biome format --write",
     "lint": "biome lint",
     "knip": "knip-bun",
+    "test": "bun test src",
     "prepare": "husky"
   },
   "dependencies": {
@@ -37,6 +38,7 @@
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/devtools-vite": "^0.4.0",
     "@tanstack/nitro-v2-vite-plugin": "^1.141.0",
+    "@types/bun": "^1.3.6",
     "@types/node": "^25.0.3",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
