@@ -5,7 +5,7 @@
     "jsx": "react-jsx",
     "module": "esnext",
     "lib": ["es2022", "dom", "dom.iterable"],
-    "types": ["vite/client", "node"],
+    "types": ["vite/client", "node", "bun"],
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": false,
