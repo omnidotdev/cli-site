@@ -9,11 +9,9 @@ import app from "@/lib/config/app.config";
 const CTASection = () => (
   <section className="px-6 py-24">
     <div className="mx-auto max-w-3xl text-center">
-      <h2 className="mb-4 font-bold text-3xl tracking-tight">
-        Ready to get started?
-      </h2>
+      <h2 className="mb-4 font-bold text-3xl tracking-tight">{app.tagline}</h2>
       <p className="mb-8 text-lg text-muted-foreground">
-        Install the Omni CLI and start managing your universe from the terminal
+        Install Omni CLI, open a project, and tell it what you want to build
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-3">
