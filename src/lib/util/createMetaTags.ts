@@ -30,7 +30,7 @@ const createMetaTags = ({
 }: Params = {}) => {
   const title = _title
     ? `${_title} | ${app.name}`
-    : `${app.name} - ${app.tagline}`;
+    : `${app.name} - ${app.headline}`;
   const description = _description ?? app.description;
   const url = _url ?? BASE_URL;
 

@@ -7,62 +7,86 @@ import {
 } from "@omnidotdev/thornberry/card";
 import {
   Blocks,
-  Globe,
-  Layers,
-  Rocket,
-  Shield,
-  Terminal,
-  Workflow,
-  Zap,
+  Bot,
+  Braces,
+  Cpu,
+  GitPullRequest,
+  History,
+  Map as MapIcon,
+  ShieldCheck,
 } from "lucide-react";
 
-const features = [
+import app from "@/lib/config/app.config";
+
+import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+
+interface Feature {
+  icon: LucideIcon;
+  title: string;
+  description: ReactNode;
+}
+
+const features: Feature[] = [
   {
-    icon: Terminal,
-    title: "CLI, TUI & HTTP",
+    icon: Bot,
+    title: "Works through whole tasks",
     description:
-      "Three interfaces in one binary: command line, terminal UI, and HTTP API",
+      "Describe a feature or a bug. It searches your code, edits across files, runs your tests, and keeps a to-do list as it goes",
   },
   {
-    icon: Rocket,
-    title: "Deploy Anywhere",
+    icon: MapIcon,
+    title: "Plan first, then build",
     description:
-      "Deploy applications to the Omni ecosystem with a single command",
+      "Plan mode explores your project without changing it. Press Tab to switch to Build mode when you like the plan",
   },
   {
-    icon: Workflow,
-    title: "Workflow Automation",
+    icon: ShieldCheck,
+    title: "You approve the changes",
     description:
-      "Orchestrate complex workflows and pipelines from your terminal",
+      "It asks before it writes a file or runs a command. Allow it once, allow it for the session, or say no",
   },
   {
-    icon: Layers,
-    title: "Service Management",
+    icon: Braces,
+    title: "Understands your code",
     description:
-      "Manage, monitor, and scale services across your infrastructure",
+      "It uses language servers to find definitions, references, and types in Rust, TypeScript, Python, Go, and more",
   },
   {
-    icon: Globe,
-    title: "Decentralized Web",
-    description: "First-class support for decentralized protocols and networks",
+    icon: Cpu,
+    title: "Use any model",
+    description: (
+      <>
+        Bring your own provider key, run a model on your own machine, or connect
+        to many models through{" "}
+        <a
+          href={app.links.synapse}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+          Synapse
+        </a>
+      </>
+    ),
   },
   {
-    icon: Shield,
-    title: "Secure by Default",
+    icon: GitPullRequest,
+    title: "Handles GitHub too",
     description:
-      "Built-in authentication, authorization, and encrypted communication",
+      "Open a pull request, read a diff, check on CI, and work through issues without leaving the session",
   },
   {
-    icon: Zap,
-    title: "Blazing Fast",
+    icon: History,
+    title: "Picks up where you left off",
     description:
-      "Written in Rust for maximum performance and minimal resource usage",
+      "Every project keeps its sessions, so you can resume one later, export it, or share it with a link",
   },
   {
     icon: Blocks,
-    title: "Extensible",
+    title: "Fits how you work",
     description:
-      "Plugin architecture for custom commands, integrations, and extensions",
+      "Teach it your workflow with skills, add plugins, script it with one command, or run it as an HTTP API",
   },
 ];
 
@@ -74,11 +98,11 @@ const FeaturesSection = () => (
     <div className="mx-auto max-w-6xl">
       <div className="mb-12 text-center">
         <h2 className="mb-4 font-bold text-3xl tracking-tight">
-          Everything you need
+          From idea to pull request
         </h2>
         <p className="mx-auto max-w-2xl text-muted-foreground">
-          A comprehensive toolkit for managing the entire Omni ecosystem from
-          your terminal
+          Hand it real work in a real codebase, and stay in charge of what
+          changes
         </p>
       </div>
 

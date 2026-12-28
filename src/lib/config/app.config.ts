@@ -9,17 +9,24 @@ const app = {
   // Product symbol, mirrors the omni-api catalog SSOT (`catalog/products.ts`
   // omni-cli `icon`). Used in the "Made with <symbol> by Omni" footer credit.
   icon: "⏣",
-  tagline: "Your Conduit to the Universe",
+  // Mirrors the omni-api catalog SSOT (`catalog/products.ts` omni-cli `tagline`)
+  tagline: "Your conduit to the universe",
+  headline: "The coding agent that lives in your terminal",
   description:
-    "A powerful command-line interface for interacting with the Omni ecosystem. Manage services, deploy applications, and orchestrate workflows from your terminal.",
+    "Omni CLI reads your codebase, plans the work, edits files, and runs commands, and it asks before it changes anything. Free and open source.",
+  // Homebrew tracks every release, on macOS and Linux
+  installCommand: "brew install omnidotdev/tap/omni-cli",
   keywords: [
+    "coding agent",
+    "AI coding agent",
+    "terminal coding agent",
+    "agentic CLI",
+    "open source",
     "CLI",
-    "command-line",
+    "TUI",
     "developer tools",
-    "devtools",
-    "terminal",
-    "deployment",
-    "orchestration",
+    "local models",
+    "Rust",
   ],
   organization: {
     name: "Omni",
@@ -29,6 +36,8 @@ const app = {
   links: {
     docs: "https://docs.omni.dev/products/omni-cli",
     github: "https://github.com/omnidotdev/cli",
+    install: "https://github.com/omnidotdev/cli#installation",
+    synapse: "https://synapse.omni.dev",
   },
   // Legal links mirror the omni-api catalog SSOT
   legal: {
