@@ -1,6 +1,7 @@
 {
   "productId": "omni-cli",
   "name": "Omni CLI",
-  "version": "78401a32e640",
-  "color": "#155dfc"
+  "version": "45181e84fd68",
+  "color": "#12c99b",
+  "appIconBackground": "#ffffff"
 }
