@@ -1,8 +1,7 @@
 @import "tailwindcss";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/500.css";
-@import "@fontsource/jetbrains-mono/600.css";
-@import "@fontsource/jetbrains-mono/700.css";
+@import "@fontsource-variable/azeret-mono";
+@import "@fontsource-variable/funnel-display";
+@import "@fontsource-variable/funnel-sans";
 @import "@omnidotdev/thornberry/base.css";
 @import "tw-animate-css";
 @source "../../../node_modules/@omnidotdev/thornberry/build";
@@ -10,6 +9,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: var(--text-family);
+  --font-mono: var(--mono-family);
   --font-display: var(--display-family);
   --font-text: var(--text-family);
 
@@ -51,63 +52,64 @@
 }
 
 :root {
-  --base-50: oklch(0.985 0.0013 286.84);
-  --base-100: oklch(0.967 0.0027 286.38);
-  --base-200: oklch(0.92 0.0053 286.32);
-  --base-300: oklch(0.871 0.008 286.29);
-  --base-400: oklch(0.705 0.012 286.07);
-  --base-500: oklch(0.552 0.016 285.94);
-  --base-600: oklch(0.442 0.0147 285.79);
-  --base-700: oklch(0.37 0.012 285.81);
-  --base-800: oklch(0.274 0.008 286.03);
-  --base-900: oklch(0.21 0.0053 285.89);
-  --base-950: oklch(0.141 0.004 285.83);
-  --base-1000: oklch(0.096 0.0027 285.79);
+  --base-50: #f7faf8;
+  --base-100: #eef4f0;
+  --base-200: #dce7e1;
+  --base-300: #c4d3cb;
+  --base-400: #a3bab0;
+  --base-500: #6c857b;
+  --base-600: #41574f;
+  --base-700: #27443a;
+  --base-800: #10241e;
+  --base-900: #0b1f1a;
+  --base-950: #081612;
+  --base-1000: #04130e;
 
-  --background: var(--color-white);
-  --foreground: var(--base-800);
-  --card: var(--color-white);
-  --card-foreground: var(--base-800);
-  --popover: var(--color-white);
-  --popover-foreground: var(--base-800);
-  --primary: oklch(0.546 0.245 262.88);
-  --primary-foreground: var(--color-white);
-  --secondary: var(--base-100);
-  --secondary-foreground: var(--base-800);
-  --muted: var(--base-50);
+  --background: var(--base-100);
+  --foreground: var(--base-900);
+  --card: #fff;
+  --card-foreground: var(--base-900);
+  --popover: #fff;
+  --popover-foreground: var(--base-900);
+  --primary: #00715a;
+  --primary-foreground: #fff;
+  --secondary: var(--base-200);
+  --secondary-foreground: var(--base-900);
+  --muted: var(--base-200);
   --muted-foreground: var(--base-600);
-  --accent: var(--base-100);
-  --accent-foreground: var(--base-800);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: var(--base-200);
+  --accent: var(--base-200);
+  --accent-foreground: var(--base-900);
+  --destructive: #b3261e;
+  --border: var(--base-300);
   --input: var(--base-300);
-  --ring: oklch(0.546 0.245 262.88);
+  --ring: #00715a;
   --radius: 0.5rem;
-  --display-family: var(--font-mono);
-  --display-weight: 400;
-  --text-family: var(--font-sans);
+  --display-family: "Funnel Display Variable", sans-serif;
+  --display-weight: 700;
+  --text-family: "Funnel Sans Variable", sans-serif;
   --text-weight: 400;
+  --mono-family: "Azeret Mono Variable", monospace;
 }
 
 .dark {
   --background: var(--base-950);
-  --foreground: var(--base-200);
-  --card: var(--base-950);
-  --card-foreground: var(--base-200);
-  --popover: var(--base-950);
-  --popover-foreground: var(--base-200);
-  --primary: oklch(0.707 0.165 254.62);
-  --primary-foreground: var(--base-950);
+  --foreground: #e6f3ed;
+  --card: var(--base-800);
+  --card-foreground: #e6f3ed;
+  --popover: var(--base-800);
+  --popover-foreground: #e6f3ed;
+  --primary: #2fe0b2;
+  --primary-foreground: var(--base-1000);
   --secondary: var(--base-800);
-  --secondary-foreground: var(--base-200);
-  --muted: var(--base-900);
+  --secondary-foreground: #e6f3ed;
+  --muted: var(--base-800);
   --muted-foreground: var(--base-400);
-  --accent: var(--base-900);
-  --accent-foreground: var(--base-200);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: var(--base-800);
+  --accent: var(--base-800);
+  --accent-foreground: #e6f3ed;
+  --destructive: #ff9a8f;
+  --border: var(--base-700);
   --input: var(--base-700);
-  --ring: oklch(0.707 0.165 254.62);
+  --ring: #2fe0b2;
 }
 
 @layer base {
@@ -123,6 +125,12 @@
   }
   body {
     @apply bg-background text-foreground overscroll-y-none overflow-x-clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display-family);
+    font-weight: var(--display-weight);
   }
 }
 

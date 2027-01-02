@@ -1,36 +1,56 @@
+import display from "@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url";
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  Background,
-  CTASection,
-  FeaturesSection,
   Footer,
   Header,
-  HeroSection,
-} from "@/components/landing";
+  Hero,
+  Install,
+  MiniDial,
+  Pipe,
+  Steps,
+  Ways,
+  useSession,
+} from "@/components/conduit";
 
-/**
- * Landing page for Omni CLI.
- */
-const LandingPage = () => (
-  <div className="relative">
-    <Background />
-    <Header />
-
-    <div className="relative z-10 flex min-h-dvh w-full flex-col">
-      <main className="flex-1">
-        <HeroSection />
-        <FeaturesSection />
-        <CTASection />
-      </main>
-
-      <Footer />
-    </div>
-  </div>
-);
+import "@/lib/styles/conduit.css";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    links: [
+      // The headline font, early enough that the words never change shape
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: display,
+        crossOrigin: "anonymous",
+      },
+    ],
+  }),
   component: LandingPage,
 });
 
-export default LandingPage;
+/**
+ * Landing page.
+ */
+function LandingPage() {
+  const controls = useSession();
+
+  return (
+    <div className="conduit">
+      <Pipe allowed={controls.session.allowed} />
+      <Header />
+
+      <main>
+        <Hero {...controls} />
+        <Steps {...controls} />
+        <Ways />
+        <Install />
+      </main>
+
+      <MiniDial session={controls.session} />
+      <Footer />
+    </div>
+  );
+}
