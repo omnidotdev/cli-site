@@ -14,8 +14,6 @@ const app = {
   headline: "The coding agent that lives in your terminal",
   description:
     "Omni CLI reads your codebase, plans the work, edits files, and runs commands, and it asks before it changes anything. Free and open source.",
-  // Homebrew tracks every release, on macOS and Linux
-  installCommand: "brew install omnidotdev/tap/omni-cli",
   keywords: [
     "coding agent",
     "AI coding agent",
@@ -36,7 +34,6 @@ const app = {
   links: {
     docs: "https://docs.omni.dev/products/omni-cli",
     github: "https://github.com/omnidotdev/cli",
-    install: "https://github.com/omnidotdev/cli#installation",
     synapse: "https://synapse.omni.dev",
   },
   // Legal links mirror the omni-api catalog SSOT

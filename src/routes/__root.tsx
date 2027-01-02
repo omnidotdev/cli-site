@@ -6,7 +6,7 @@ import {
   createRootRouteWithContext,
 } from "@tanstack/react-router";
 
-import { DefaultCatchBoundary } from "@/components/layout";
+import { DefaultCatchBoundary, NotFound } from "@/components/layout";
 import { Toaster } from "@/components/ui/sonner";
 import app from "@/lib/config/app.config";
 import { BASE_URL } from "@/lib/config/env.config";
@@ -65,6 +65,7 @@ export const Route = createRootRouteWithContext<{
     ],
   }),
   errorComponent: DefaultCatchBoundary,
+  notFoundComponent: NotFound,
   component: RootComponent,
 });
 
